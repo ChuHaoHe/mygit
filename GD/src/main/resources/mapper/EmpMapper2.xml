@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="hch.demo.mapper.EmpMapper2">
+<resultMap id="Empid" type="hch.demo.pojo.Emp">
+    <id property="id" column="emp_id"/>
+    <result property="name" column="emp_name"/>
+    <result property="gender" column="gender"/>
+    <result property="email" column="email"/>
+    <result property="birthday" column="birth_date"/>
+
+</resultMap>
+
+    <select id="pageQuery" resultMap="Empid">
+        select * from employees limit #{begin},#{size}
+    </select>
+    <select id="total" resultType="java.lang.Integer">
+        select count(*) from employees
+    </select>
+    <select id="list" resultType="hch.demo.pojo.Emp">
+        select * from employees
+    </select>
+</mapper>

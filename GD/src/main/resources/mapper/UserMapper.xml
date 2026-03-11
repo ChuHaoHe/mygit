@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="hch.demo.mapper.UserMapper">
+    <insert id="insert">
+       insert into employees
+        (
+        emp_name,
+        gender,
+        birth_date,
+        email,
+        phone
+        )
+        values(
+        #{emp_name},
+        #{gender},
+        #{birth_date},
+        #{email},
+        #{phone}
+        )
+    </insert>
+    <delete id="deleteById">
+        delete from employees where emp_id = #{emp_id}
+    </delete>
+
+
+    <select id="selectall" resultType="hch.demo.pojo.Emp">
+        select * from employees
+    </select>
+
+    <select id="SelectById" resultType="hch.demo.pojo.Emp">
+        select * from employees where emp_id = #{id}
+    </select>
+    <select id="selectByCondition" resultType="hch.demo.pojo.Emp">
+        select * from employees
+        <where>
+            <if test="email != null and email !=''">
+                and email like #{email}
+        </if>
+            <if test="emp_name !=null and emp_name !=''">
+                 and   emp_name like #{emp_name}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="hch.demo.mapper.LoginMapper">
+
+    <select id="login" resultType="hch.demo.pojo.Emp">
+        SELECT
+        e.id,
+        e.name,
+        e.gender,
+        e.birthday,
+        e.email,
+        e.phone,
+        u.username,  -- 从 users 表获取用户名
+        u.password   -- 从 users 表获取密码
+        FROM employees e
+        INNER JOIN user u ON e.id = u.emp_id
+        WHERE u.username = #{username} AND u.password = #{password}
+    </select>
+</mapper>
